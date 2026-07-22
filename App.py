@@ -20,7 +20,7 @@ app = Flask(__name__)
 CORS(app)
 
 # Load OCR Reader
-reader = easyocr.Reader(['en'])
+reader = None
 
 # Load AI Sentiment Model
 sentiment_ai = pipeline(
@@ -39,6 +39,11 @@ def home():
 def analyze_image():
 
     try:
+
+        global reader
+
+        if reader is None:
+            reader = easyocr.Reader(['en'])
 
         # Check Image
         if "image" not in request.files:
