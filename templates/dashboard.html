@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>ThreatScale AI Report</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="result-box" style="margin-top:40px;">
+
+<h1 style="text-align:center;color:#00C8FF;">
+🛡 ThreatScale AI Report
+</h1>
+
+<p style="text-align:center;color:#9fb3c8;font-size:17px;margin-top:8px;">
+AI-Powered Cyber Scam Detection & Threat Intelligence Platform
+</p>
+
+<p style="text-align:center;color:#6e859d;font-size:14px;">
+OCR • Explainable AI • Threat Intelligence • Sentiment Analysis
+</p>
+
+<hr style="margin:28px 0;border-color:#23314f;">
+
+<p style="text-align:center;color:#94a3b8;">
+Scan Completed Successfully
+</p>
+
+<hr style="margin:25px 0;border-color:#23314f;">
+
+<div style="display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;">
+
+<div class="upload-card">
+
+<h3>Threat Level</h3>
+
+<h2 class="{{ clr }}">
+{{ level }}
+</h2>
+
+<p>{{ msg }}</p>
+
+</div>
+
+<div class="upload-card">
+
+<h3>Risk Score</h3>
+
+<h1 style="color:#00C8FF;">
+{{ score }}%
+</h1>
+
+<div class="bar">
+
+<div class="fill"
+
+style="width:{{ score }}%;background:{{ bar_clr }};">
+
+</div>
+
+</div>
+
+</div>
+
+<div class="upload-card">
+
+<h3>AI Sentiment</h3>
+
+<h2>
+
+{{ ai_label }}
+
+</h2>
+
+<p>
+
+Confidence
+
+<b>
+
+{{ ai_score }}%
+
+</b>
+
+</p>
+
+<p>
+
+{{ confidence_level }}
+
+</p>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="upload-card">
+
+<h2>
+
+🚨 Threat Intelligence
+
+</h2>
+
+<p><b>Threat Grade :</b> {{ grade }}</p>
+
+<p><b>Attack Method :</b> {{ attack_method }}</p>
+
+<p><b>Primary Target :</b> {{ primary_target }}</p>
+
+<p><b>Psychological Trigger :</b> {{ psychological_trigger }}</p>
+
+<p><b>Urgency Indicators :</b> {{ urgency_score }}</p>
+
+</div>
+
+<div class="upload-card">
+
+<h2>
+
+🔑 Detected Scam Keywords
+
+</h2>
+
+<div class="tags">
+
+{% for word in found %}
+
+<span class="tag">
+
+{{ word }}
+
+</span>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<div class="upload-card">
+
+<h2>
+
+📌 Why This Message Was Flagged
+
+</h2>
+
+<div class="ocr-box">
+
+<ul>
+
+{% for item in explanations %}
+
+<li>{{ item }}</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="upload-card">
+
+<h2>
+
+💡 Recommended Actions
+
+</h2>
+
+<div class="ocr-box">
+
+<ul>
+
+{% for item in recommendations %}
+
+<li>{{ item }}</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="upload-card">
+
+<h2>
+
+🤖 AI Security Analysis
+
+</h2>
+
+<div class="ocr-box">
+
+{{ analysis }}
+
+</div>
+
+</div>
+
+<div class="upload-card">
+
+<h2>
+
+📄 Threat Summary
+
+</h2>
+
+<div class="ocr-box">
+
+{{ summary }}
+
+</div>
+
+</div>
+
+<div class="upload-card">
+
+<h2>
+
+😊 Detected Emotions
+
+</h2>
+
+<div class="tags">
+
+{% for emotion in emotions %}
+
+<span class="tag">
+
+{{ emotion }}
+
+</span>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<div class="upload-card">
+
+<h2>
+
+📝 OCR Extracted Text
+
+</h2>
+
+<div class="ocr-box">
+
+{{ extracted_text }}
+
+</div>
+
+</div>
+
+<div style="text-align:center;margin-top:30px;">
+
+<a href="/">
+    <button>
+        Scan Another Image
+    </button>
+</a>
+
+<footer style="margin-top:60px;text-align:center;color:#90a4b8;">
+
+<hr style="margin-bottom:25px;">
+
+<p>
+ThreatScale AI v1.0
+</p>
+
+<p>
+Built using Flask • EasyOCR • Hugging Face Transformers
+</p>
+
+<p>
+© 2026 Abhinandan Chatterjee
+</p>
+
+</footer>
+
+</div>
+
+</body>
+
+</html>

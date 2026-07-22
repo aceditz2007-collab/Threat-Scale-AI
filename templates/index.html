@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ThreatScale AI | AI Powered Scam & Cyber Threat Detection</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            🛡️ ThreatScale AI
+
+        </div>
+
+        <ul>
+
+            <li><a href="/">Home</a></li>
+
+            <li><a href="#">About</a></li>
+
+        </ul>
+
+    </nav>
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <h1>
+
+            Detect. Analyze. Protect.
+
+        </h1>
+
+        <h3>
+
+            AI Powered Threat Intelligence Platform
+
+        </h3>
+
+        <p class="subtitle">
+
+            Upload suspicious screenshots, phishing emails,
+            banking SMS, QR scams or social engineering messages
+            and let ThreatScale AI investigate them using OCR,
+            AI and Threat Intelligence.
+
+        </p>
+
+    </section>
+
+    <!-- Features -->
+
+    <section class="feature-box">
+
+        <div class="feature">
+            🔍
+            <br><br>
+            OCR Text Extraction
+        </div>
+
+        <div class="feature">
+            🧠
+            <br><br>
+            AI Threat Analysis
+        </div>
+
+        <div class="feature">
+            🛡
+            <br><br>
+            Threat Intelligence
+        </div>
+
+        <div class="feature">
+            📊
+            <br><br>
+            Risk Assessment
+        </div>
+
+    </section>
+
+    <section class="feature-box">
+
+    <div class="feature">
+    ⚡
+    <br><br>
+    Real-time OCR
+    </div>
+
+    <div class="feature">
+    🧠
+    <br><br>
+    AI Risk Scoring
+    </div>
+
+    <div class="feature">
+    🌐
+    <br><br>
+    Threat Intelligence
+    </div>
+
+    <div class="feature">
+    🎯
+    <br><br>
+    Attack Classification
+    </div>
+
+    <div class="feature">
+    💡
+    <br><br>
+    AI Recommendations
+    </div>
+
+    <div class="feature">
+    📈
+    <br><br>
+    Confidence Analysis
+    </div>
+
+    </section>
+
+    <!-- Upload Card -->
+
+    <section class="upload-card">
+
+        <h2>
+
+            Analyze Threat
+
+        </h2>
+
+        <p>
+
+            Supported Formats : JPG • JPEG • PNG
+
+        </p>
+
+        <p style="font-size:14px;color:#94a3b8;">
+        Maximum recommended size : 10 MB
+        </p>
+
+        <form action="/analyze"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <input
+                type="file"
+                accept="image/*"
+                name="image"
+                id="imgInput"
+                required>
+
+            <br><br>
+
+            <img
+                id="preview"
+                width="350"
+                style="display:none; border-radius:12px;">
+
+            <br><br>
+
+            <button
+                type="submit"
+                id="btn">
+
+                🛡 Scan with ThreatScale AI
+
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h3>
+
+            ThreatScale AI
+
+        </h3>
+
+        <p>
+
+            Detect • Analyze • Protect
+
+        </p>
+
+        <p>
+
+            Designed & Developed by
+
+            <strong>
+
+                Abhinandan Chatterjee
+
+            </strong>
+
+        </p>
+
+        <p>
+
+            <a href="#">Email</a> |
+            <a href="#">GitHub</a> |
+            <a href="#">LinkedIn</a>
+
+        </p>
+
+        <p>
+
+            © 2026 ThreatScale AI. All Rights Reserved.
+
+        </p>
+
+    </footer>
+
+    <script>
+
+        let imgInput = document.getElementById("imgInput");
+
+        let preview = document.getElementById("preview");
+
+        let btn = document.getElementById("btn");
+
+        imgInput.onchange = function () {
+
+            preview.style.display = "block";
+
+            preview.src = URL.createObjectURL(imgInput.files[0]);
+            preview.onload = function(){
+                URL.revokeObjectURL(preview.src);
+            }
+
+        }
+
+        document.querySelector("form").onsubmit = function(){
+
+        btn.innerHTML = "🔄 Analyzing Threat...";
+
+        btn.disabled = true;
+    }
+
+    </script>
+
+</body>
+
+</html>
